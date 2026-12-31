@@ -1,0 +1,45 @@
+# V2 pretraining mix: ~2B tokens (16K tokenizer). Build with:
+#   python data/build_mix.py --config configs/data_mix.yaml --out data_cache/fineweb_mix --workers 40
+# Budgets are in tokens of OUR tokenizer. `files` is fetched whole, so it over-collects on purpose:
+# the cleaning and dedup steps shrink it, and the tokenize step stops at `tokens`.
+# Licenses: fineweb-edu ODC-By; wikipedia CC-BY-SA 3.0 / GFDL; open-web-math ODC-By;
+# codeparrot-clean: GitHub code under each file's own license (see its `license` column);
+# TinyStories CDLA-Sharing-1.0. Fine for private research; check before redistributing a model or data.
+tokenizer:
+  vocab_size: 16384
+  train_chars: 400000000      # ~400M chars sampled from the train split, in mix proportions
+  split_digits: true          # one token per digit, as in LLaMA
+val_fraction: 0.005           # per document, by hash: same split on every rebuild
+test_fraction: 0.005
+sources:
+  fineweb_edu:
+    repo: HuggingFaceFW/fineweb-edu
+    files: [sample/10BT/000_00000.parquet, sample/10BT/001_00000.parquet, sample/10BT/002_00000.parquet]
+    text_field: text
+    tokens: 1400000000        # 70%
+    kind: prose
+  wikipedia:
+    repo: wikimedia/wikipedia
+    files: [20231101.en/train-00000-of-00041.parquet, 20231101.en/train-00001-of-00041.parquet,
+            20231101.en/train-00002-of-00041.parquet, 20231101.en/train-00003-of-00041.parquet]
+    text_field: text
+    tokens: 300000000         # 15%
+    kind: prose
+  open_web_math:
+    repo: open-web-math/open-web-math
+    discover: {prefix: data/train-, take: 6}   # file names contain hashes: list the repo, take the first 6
+    text_field: text
+    tokens: 100000000         # 5%  (technical: math/science web text)
+    kind: math
+  code_python:
+    repo: codeparrot/codeparrot-clean
+    files: [file-000000000001.json.gz]
+    text_field: content
+    tokens: 100000000         # 5%  (technical: Python)
+    kind: code
+  tinystories:
+    repo: roneneldan/TinyStories
+    files: [data/train-00000-of-00004-2d5a1467fff1081b.parquet, data/train-00001-of-00004-5852b56a2bd28fd9.parquet]
+    text_field: text
+    tokens: 100000000         # 5%
+    kind: stories

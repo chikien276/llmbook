@@ -1,0 +1,7 @@
+# Minimal deps for data/build_mix.py on a CPU-only box (no torch). Python >= 3.10.
+numpy
+pyarrow
+tokenizers<1
+huggingface_hub
+xxhash
+pyyaml

@@ -8,7 +8,7 @@ shared Linux server for CPU-heavy data work.
 | Machine | Role |
 | --- | --- |
 | **Desktop**: Ryzen 9 7900X, RTX 3080 Ti 12 GB, 31 GB RAM, Win 11 | Development, debugging, training, inference, eval. Repo lives at `E:\llmbook` |
-| **Dell R630**: 56 cores, 64 GB | Heavy data work: FineWeb-Edu download, cleaning, dedup, tokenizing 1–2B tokens. Also stores checkpoint backups |
+| **Dell R630**: 2× Xeon E5-2680 v4 = **28 cores / 56 threads** (Broadwell, 2016, AVX2, no AVX-512), 62 GB RAM, Ubuntu 22.04, Python 3.10 (no uv), 1.5 TB free on `/` + 753 GB free on `/home` (separate disk) | Data work: FineWeb-Edu download, cleaning, dedup, tokenizing. Checkpoint backups. **Shared with other services**: run jobs with `nice -n 19 ionice -c3`, cap worker count and memory, and work under `/home` |
 
 What the Mac used to cover, and where it goes now:
 - Model implementation and debugging → desktop (VS Code + the same venv used for training).
@@ -112,6 +112,12 @@ mild undervolt before the 100M run (see the RESOLVED notes above).
 
 **Day 7–11: general pretraining**
 - [ ] On the Dell: FineWeb-Edu sample-10BT subset + mix, cleaning, dedup, 16K tokenizer, shards
+      → `data/build_mix.py` + `configs/data_mix.yaml` (fineweb-edu 1.4B, wikipedia 300M, open-web-math 100M,
+      codeparrot Python 100M, TinyStories 100M). Stages: fetch/clean (NFKC except code, email/IP scrub,
+      length, alpha and dup-line filters), dedup (exact + MinHash LSH, 16×8 bands, ≈0.7 Jaccard), split by
+      content hash (0.5% val, 0.5% test), 16K byte-level BPE with single-digit tokens, uint16 shards.
+      Runs on the Dell via `data/run_mix_dell.sh` (24 GB memory cap, nice 19, ionice idle) in tmux session `mix`.
+      The smoke test was identical on the desktop and the Dell. The full build was started 2026-12-31 22:52.
 - [ ] rsync the shards to the desktop (4 GB for 2B tokens)
 - [ ] Benchmark the 100M config (tokens/s, VRAM), then the full run overnight with resumes
 
