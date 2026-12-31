@@ -1,0 +1,14 @@
+# V2: general-purpose base model. ~97.5M params (12.6M embedding).
+# Needs the 16K tokenizer trained on the FineWeb-Edu mix (Day 7+), not the TinyStories one.
+model:
+  vocab_size: 16384
+  dim: 768
+  n_layers: 12
+  n_heads: 12
+  n_kv_heads: 12
+  ffn_hidden: 2048
+  max_seq_len: 512
+  rope_theta: 10000.0
+  tie_embeddings: true
+data:
+  dir: data_cache/fineweb_mix

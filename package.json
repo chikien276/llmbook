@@ -1,0 +1,1 @@
+{"name":"llmbook","private":true,"scripts":{"check":"node scripts/check_math.cjs"},"dependencies":{"markdown-it":"^14.1.0"}}
