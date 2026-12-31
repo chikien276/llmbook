@@ -1,0 +1,38 @@
+# B · Glossary
+
+- **Vocabulary** — list of possible token IDs and their text pieces.
+- **Tokenizer** — program that converts text to IDs and back.
+- **Embedding** — vector found by looking up an ID.
+- **Feature** — one coordinate of a representation.
+- **Weight** — adjustable number in a model.
+- **Logit** — raw score for a candidate.
+- **Softmax** — exponential shares that sum to one.
+- **Target** — answer supplied by the data.
+- **Loss** — cost assigned to predictions.
+- **Learning rate** — multiplier on the update direction.
+- **Seed** — starting value for a pseudorandom generator.
+- **Scalar, vector, matrix** — a single number, an ordered list and a rectangular table.
+- **Index** — position used to select an entry.
+- **Derivative** — limiting change per unit of input. A gradient collects partial derivatives.
+- **Attention** — mixture of values using matches between queries and keys.
+- **Causal** — a prediction cannot use later input positions.
+- **AdamW** — optimizer that scales updates with running gradient statistics and shrinks weights separately.
+- **Bias correction** — compensation for starting moving averages at zero.
+- **Shape** — number of entries along each axis of a tensor, a multidimensional array.
+- **Dot product** — sum of paired products. **Cosine similarity** removes both lengths.
+- **Projection** — here, a learned linear map from one feature space to another.
+- **Transpose** — exchange two axes. A view reinterprets existing storage.
+- **Broadcasting** — implicit repetition along compatible axes.
+- **Stride** — storage step for one index increment. **Contiguous** describes packed storage in axis order.
+- **Head** — one attention calculation on projected features.
+- **Batch** — group of sequences processed together.
+- **Conditional probability** — share assigned after taking the known context into account.
+- **Likelihood** — probability assigned to fixed observations as weights vary.
+- **Surprise** — negative natural logarithm of the observed share, measured in nats.
+- **Entropy** — expected surprise when predicting with the true distribution.
+- **Cross-entropy** — expected surprise under the chosen model.
+- **Perplexity** — effective number of equally probable choices.
+- **Validation** — scoring held-out examples without updating weights.
+- **Mask** — rule excluding selected positions from a calculation.
+- **Dropout** — randomly suppressing activations during training.
+- **Checkpoint** — saved model state, sometimes including the information needed to resume training.

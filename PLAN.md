@@ -92,9 +92,23 @@ Fallback Policy" in the NVIDIA Control Panel so that running out of VRAM raises 
 of silently running 2× slower.
 
 **Day 5–6: first models**
-- [ ] Trainer: bf16 autocast, AdamW, cosine + warmup, grad clip, grad accumulation
-- [ ] Checkpoints hold model + optimizer + scheduler step + RNG + data cursor; a kill-and-resume test matches the curve
-- [ ] Train V0, then V1; generate samples
+- [x] Trainer: bf16 autocast, AdamW, cosine + warmup, grad clip, grad accumulation: `python -m training.trainer <config> [--resume]`
+- [x] Checkpoints hold model + optimizer + step + RNG + data (epoch, cursor). On CPU, resume is
+      bit-identical (`tests/test_trainer.py`). On GPU, stop at step 700 + resume matched the
+      uninterrupted run within 0.0005 loss, the same as GPU nondeterminism between two uninterrupted runs.
+- [x] Train V0, then V1; generate samples (`python -m inference.generate checkpoints/<run>/best.pt`)
+
+| Run | Params | Tokens | Time | Throughput | Final val loss (ppl) |
+| --- | --- | --- | --- | --- | --- |
+| V0 `model_5m` | 5.3M | 50M | 1.9 min | ~465K tok/s | 1.990 (7.32) |
+| V1 `model_20m` | 20.9M | 457M (1 epoch) | 55 min | ~140K tok/s | 1.386 (4.00) |
+
+V1 writes grammatical, mostly coherent stories with dialogue and a moral. It still loses track of
+who is who: "The little dragon was afraid of the dragon". Val loss was still falling at the end
+(1.3915 → 1.3858 over the last 947 steps), so a second epoch or a bigger model would help.
+
+Heat: the 80% GPU power limit (320 W) costs about 5% throughput and runs 5 °C cooler. Try a validated
+mild undervolt before the 100M run (see the RESOLVED notes above).
 
 **Day 7–11: general pretraining**
 - [ ] On the Dell: FineWeb-Edu sample-10BT subset + mix, cleaning, dedup, 16K tokenizer, shards

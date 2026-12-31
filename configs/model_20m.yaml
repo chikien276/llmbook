@@ -11,3 +11,13 @@ model:
   tie_embeddings: true
 data:
   dir: data_cache/tinystories
+training:
+  batch_size: 32
+  grad_accum: 2           # 32 x 2 x 512 = 32,768 tokens/step
+  total_tokens: 457000000 # ~13,947 steps, ~1 TinyStories epoch, ~1 h at ~135K tok/s
+  lr: 0.0008
+  min_lr: 0.00008
+  warmup_steps: 500
+  log_interval: 100
+  eval_interval: 1000
+  ckpt_interval: 1000
