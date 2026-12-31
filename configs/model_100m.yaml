@@ -12,3 +12,20 @@ model:
   tie_embeddings: true
 data:
   dir: data_cache/fineweb_mix
+training:
+  batch_size: 24          # 9.9 GiB peak: needs the display on the iGPU (with the desktop on the 3080 Ti use 16 / accum 32)
+  grad_accum: 21          # 24 x 21 x 512 = 258,048 tokens/step (~0.25M, GPT-3-small scale)
+  total_tokens: 2000000000  # ~7,751 steps = 1 epoch of the mix
+  lr: 0.0006
+  min_lr: 0.00006
+  warmup_steps: 300       # ~79M tokens
+  weight_decay: 0.1
+  log_interval: 10
+  eval_interval: 250      # ~65M tokens between evals
+  eval_batches: 40        # 40 x 16 x 512 = 328K val tokens
+  ckpt_interval: 250      # latest.pt overwritten (~1.2 GB); best.pt = weights at best val
+  sample_prompts:
+    - "The theory of evolution explains"
+    - "def fibonacci(n):"
+    - "Once upon a time"
+  sample_tokens: 80

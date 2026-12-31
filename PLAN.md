@@ -118,8 +118,13 @@ mild undervolt before the 100M run (see the RESOLVED notes above).
       content hash (0.5% val, 0.5% test), 16K byte-level BPE with single-digit tokens, uint16 shards.
       Runs on the Dell via `data/run_mix_dell.sh` (24 GB memory cap, nice 19, ionice idle) in tmux session `mix`.
       The smoke test was identical on the desktop and the Dell. The full build was started 2026-12-31 22:52.
-- [ ] rsync the shards to the desktop (4 GB for 2B tokens)
-- [ ] Benchmark the 100M config (tokens/s, VRAM), then the full run overnight with resumes
+- [x] Copy the shards to the desktop (4 GB for 2B tokens). Full build: 33.7 min on the Dell, 4.26M docs →
+      4.13M after dedup (96.8K exact, 33.3K near dups), every source met its budget, SHA-256 verified after copy.
+- [ ] Full 100M run, started 2027-01-01 just after midnight: display moved to the Ryzen iGPU (frees ~2.6 GB of 3080 Ti VRAM),
+      Afterburner Profile 4 (850 mV / 1,800 MHz / 80% power, validated by a 30-min stress test + 5M run),
+      batch 24 × accum 21 = 258K tokens/step, 7,751 steps. Measured 50.3K tok/s (vs 46.4K at batch 16 with
+      the desktop on the dGPU), 1,800 MHz at ~265 W, 75 °C, 11.2 of 12 GB VRAM, ETA ~11 h.
+      Resume after any interruption: `python -m training.trainer configs/model_100m.yaml --resume`
 
 **Day 12–14: post-training and serving**
 - [ ] SFT dataset (10–50K examples) and loss masking on the prompt
