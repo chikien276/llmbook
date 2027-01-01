@@ -37,7 +37,7 @@ Checks mark complete lessons.
 - [x] [1. Reading the math](book/01.md)
 - [x] [2. Vectors, matrices and shapes](book/02.md)
 - [x] [3. Probability and information](book/03.md)
-- [ ] [4. Derivatives and backprop](book/04.md) (goals only)
+- [x] [4. Derivatives and backprop](book/04.md)
 - [ ] [5. A first neural language model](book/05.md) (goals only)
 
 ### II · The model

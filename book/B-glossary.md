@@ -36,3 +36,12 @@
 - **Mask** — rule excluding selected positions from a calculation.
 - **Dropout** — randomly suppressing activations during training.
 - **Checkpoint** — saved model state, sometimes including the information needed to resume training.
+- **Computation graph** — dependencies between operation results.
+- **Chain rule** — multiply local derivatives along a path and add the contributions of distinct paths.
+- **Backpropagation** — reverse traversal that propagates loss derivatives through the graph.
+- **Automatic differentiation (autograd)** — computing derivatives using the rules of the executed operations.
+- **Finite difference** — estimate of a derivative using changes in function values at nearby inputs.
+- **One-hot target** — a vector with one entry equal to one and the rest zero.
+- **Outer product** — matrix of all pairwise products of two vectors' coordinates.
+- **Gradient accumulation** — adding parameter gradients from multiple backward calls before an update.
+- **Gradient clipping** — limiting the magnitude of gradients before an optimizer step.
