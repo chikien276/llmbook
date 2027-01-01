@@ -10,3 +10,5 @@
 - $Y=XW^\top$ applies the rows of $W$ to each row of $X$. $k$ runs over shared features. $\operatorname{cosine}$ divides the dot product by both lengths.
 - $z_i$ logit, $q_i$ frequency, $H(q)$ entropy, $H(q,p)$ cross-entropy. $m$ can also mean maximum score.
 - $x_t$ token at position $t$, $x_{<t}$ prefix, $r_t$ target share, $N$ prediction count, $\mathcal L$ likelihood. $e^L$ gives perplexity for mean loss $L$ in nats.
+- $h$ small change, $\lim_{h\to0}$ limiting value as that change approaches zero. $u,s,r$ may name intermediate results. $S$ can denote a sum of exponential weights.
+- $\nabla_W L$ gradient with respect to matrix $W$, $\mathbf{g}$ vector of logit slopes, $\mathbf{g}\mathbf{x}^\top$ outer product. $y$ alone can be the target index.

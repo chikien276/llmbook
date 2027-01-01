@@ -8,9 +8,11 @@
 - [training/trainer.py](../training/trainer.py) — evaluate and train in [3](03.md). Compare [scripts/sanity_train.py](../scripts/sanity_train.py), overfit.
 - [training/optimizer.py](../training/optimizer.py) — build_optimizer in [1](01.md). See [12](12.md) for lr_at.
 
+- [model/transformer.py](../model/transformer.py) — Transformer.forward and Transformer.__init__ (tied weights), [training/trainer.py](../training/trainer.py) — train (backward, accumulation, clipping and step), [tests/test_model.py](../tests/test_model.py) — test_all_params_get_finite_grads in [4](04.md).
+
 ## Planned reading
 
-- [model/transformer.py](../model/transformer.py) — Transformer.forward in [4](04.md), [5](05.md) and [7](07.md). Block.forward in [10](10.md). Transformer.generate in [15](15.md).
+- [model/transformer.py](../model/transformer.py) — Transformer.forward in [5](05.md) and [7](07.md). Block.forward in [10](10.md). Transformer.generate in [15](15.md).
 - [model/attention.py](../model/attention.py) — CausalSelfAttention.forward in [8](08.md). [model/rope.py](../model/rope.py) — apply_rope in [9](09.md).
 - [model/rmsnorm.py](../model/rmsnorm.py) — RMSNorm.forward and [model/swiglu.py](../model/swiglu.py) — SwiGLU.forward in [10](10.md).
 - [training/checkpoint.py](../training/checkpoint.py) — save_checkpoint and load_checkpoint in [13](13.md).
